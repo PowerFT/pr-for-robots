@@ -10,6 +10,14 @@ export type Webinar = {
 
 export const videos: Webinar[] = [
   {
+    id: "healthcare",
+    title: "PR for Robots: How Publicity Fuels Patient AI Searches for Healthcare",
+    description:
+      "See how publicity and trusted third-party coverage help healthcare organisations stay visible and credible when patients turn to AI for answers about their care.",
+    thumbnail: "/images/webinar-4.jpg",
+    url: "https://youtu.be/vpkeBV71UDc",
+  },
+  {
     id: "seo-world-run-by-machines",
     title: "PR for Robots: How Publicity Fuels SEO in a World Run by Machines",
     description:

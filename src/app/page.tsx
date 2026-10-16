@@ -26,11 +26,15 @@ const bodyCopy = "m-0 text-base leading-[1.75] text-body text-pretty";
 /** Body copy inside a widening two-column section — capped for line length. */
 const columnCopy = `${bodyCopy} lg:max-w-[70ch]`;
 /**
- * 1px hairline before every column but the first, centred in a 48px gap-12.
- * Positioned outside the column box, so it takes no width from the content.
+ * 2x2 webinar grid hairlines, centred in the 48px gap-12 both ways. Drawn
+ * outside the card boxes, so they take no width from the content. The grid's
+ * own ::before is the full-height vertical line; each second-row card draws
+ * its half of the horizontal line, reaching to the centre of the column gap.
  */
-const gapDivider =
-  "md:[&+&]:before:absolute md:[&+&]:before:inset-y-0 md:[&+&]:before:-left-[24.5px] md:[&+&]:before:w-px md:[&+&]:before:bg-hairline";
+const gridColumnDivider =
+  "md:before:absolute md:before:inset-y-0 md:before:left-[calc(50%-0.5px)] md:before:w-px md:before:bg-hairline";
+const gridRowDivider =
+  "md:[&:nth-child(n+3)]:after:absolute md:[&:nth-child(n+3)]:after:-top-[24.5px] md:[&:nth-child(n+3)]:after:h-px md:[&:nth-child(n+3)]:after:bg-hairline md:[&:nth-child(n+3)]:odd:after:left-0 md:[&:nth-child(n+3)]:odd:after:-right-6 md:[&:nth-child(n+3)]:even:after:-left-6 md:[&:nth-child(n+3)]:even:after:right-0";
 
 const heroAlt =
   "A humanoid robot seen from behind, facing a wall of dashboards reporting AI search insights, brand mentions and AI visibility scores";
@@ -189,14 +193,12 @@ export default function Home() {
         {/* ---------------------------------------------- Previous webinars */}
         <section id="webinars" className={`${sectionCard} flex flex-col gap-7`}>
           <h2 className={sectionHeading}>Watch Our Previous Webinars</h2>
-          {/* The column dividers are drawn into the 48px gap rather than as
-              borders: a border sits inside the column box, so divide-x left the
-              bordered columns 1px narrower and their thumbnails 0.57px shorter
-              than the last one. With nothing inside the boxes, all three tracks,
-              thumbnails and title rows are identical. */}
-          <div className="grid gap-8 md:grid-cols-3 md:gap-12">
+          {/* Four videos sit in a 2x2 grid from md up, so no card is left alone
+              on a row. Dividers are drawn into the 48px gaps rather than as
+              borders, so all tracks, thumbnails and title rows stay identical. */}
+          <div className={`relative grid gap-8 md:grid-cols-2 md:gap-12 ${gridColumnDivider}`}>
             {videos.map((video) => (
-              <div key={video.id} className={`relative flex flex-col gap-3.5 ${gapDivider}`}>
+              <div key={video.id} className={`relative flex flex-col gap-3.5 ${gridRowDivider}`}>
                 <a
                   href={video.url}
                   target="_blank"
@@ -212,7 +214,7 @@ export default function Home() {
                       src={video.thumbnail}
                       alt={video.title}
                       fill
-                      sizes="(max-width: 768px) 100vw, 33vw"
+                      sizes="(max-width: 768px) 100vw, 50vw"
                       className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                     />
                   </div>
