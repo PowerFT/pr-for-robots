@@ -4,6 +4,7 @@ import { AuditRequest } from "@/components/audit-request";
 import { RegisterForm } from "@/components/register-form";
 import { SiteNav } from "@/components/site-nav";
 import { Wordmark } from "@/components/wordmark";
+import { NEXT_WEBINAR } from "@/data/next-webinar";
 import { videos } from "@/data/videos";
 
 /* ------------------------------------------------------------------ */
@@ -109,8 +110,7 @@ export default function Home() {
               </h2>
               <p className="m-0 text-[17px] font-semibold leading-[1.45] text-white text-pretty md:text-[19px]">
                 <span className="text-brand-teal">PR for Robots</span>{" "}
-                <span className="text-[#4a4a4a]">|</span> How Publicity Fuels Patient AI searches
-                for Healthcare
+                <span className="text-[#4a4a4a]">|</span> {NEXT_WEBINAR.title}
               </p>
 
               <div className="flex w-fit max-w-full flex-wrap items-center gap-x-3 gap-y-1 rounded-card border border-hairline bg-card-2 px-4 py-3">
@@ -119,27 +119,48 @@ export default function Home() {
                   <path d="M1.5 7.5h15M5.5 1.5v3M12.5 1.5v3" stroke="#F2681C" strokeWidth="1.4" />
                 </svg>
                 <span className="font-mono text-[13.5px] tracking-[0.04em] text-white">
-                  October 7, 2026
+                  {NEXT_WEBINAR.date}
                 </span>
                 <span className="text-brand-orange">|</span>
                 <span className="font-mono text-[13.5px] tracking-[0.04em] text-brand-orange">
-                  3:00 PM GST
+                  {NEXT_WEBINAR.time}
+                </span>
+                <span className="text-brand-orange">|</span>
+                <span className="font-mono text-[13.5px] tracking-[0.04em] text-white">
+                  Live on Zoom
                 </span>
               </div>
 
-              <p className={columnCopy}>
-                Patients are increasingly turning to AI before choosing doctors, hospitals, clinics,
-                physicians and healthcare providers as well as to diagnose symptoms and learn more
-                about treatments.
+              <p className="m-0 text-base font-semibold leading-[1.6] text-white text-pretty lg:max-w-[70ch]">
+                AI now hands customers a shortlist of three or four names. Is your business on it?
               </p>
               <p className={columnCopy}>
-                In our latest{" "}
+                Join John Rose, Chairman of Rose Creative Marketing, and Samson Ogbu, Co-Founder
+                &amp; CTO of Fitch Technologies, for a live year-end{" "}
                 <a href="#register" className="text-brand-teal hover:text-[#7ceccb]">
                   PR for Robots
                 </a>{" "}
-                session, we will discuss how publicity, authority, SEO, AEO and third-party
-                credibility influence AI recommendations, and how healthcare organizations can
-                become more visible, trusted and recommended when patients ask AI who to trust.
+                Q&amp;A on:
+              </p>
+              <ul className="m-0 flex list-none flex-col gap-2 p-0">
+                {[
+                  "What changed in AI search in 2026",
+                  "Why AI recommends your competitors instead of you",
+                  "What actually works in 2027, including AI agents that book and buy",
+                ].map((item) => (
+                  <li key={item} className={`${columnCopy} flex gap-3`}>
+                    <span className="flex-none text-brand-orange" aria-hidden>
+                      &rarr;
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className={columnCopy}>
+                Every attendee gets a free{" "}
+                <span className="text-brand-teal">AI Discoverability Audit</span> and a{" "}
+                <span className="text-brand-teal">6-month AI Visibility Action Plan</span> for
+                2027. Bring your toughest questions.
               </p>
             </div>
 
