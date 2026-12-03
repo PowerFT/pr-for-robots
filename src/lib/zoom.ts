@@ -1,7 +1,9 @@
 /**
  * Zoom webinar registration through a Server-to-Server OAuth app
- * (ZOOM_ACCOUNT_ID, ZOOM_CLIENT_ID, ZOOM_CLIENT_SECRET, ZOOM_WEBINAR_ID).
+ * (ZOOM_ACCOUNT_ID, ZOOM_CLIENT_ID, ZOOM_CLIENT_SECRET). The webinar ID comes
+ * from src/data/next-webinar.ts; ZOOM_WEBINAR_ID is only a fallback.
  */
+import { NEXT_WEBINAR } from "@/data/next-webinar";
 
 /** Keeps each Zoom call well inside the route's 20s budget. */
 const TIMEOUT_MS = 8_000;
@@ -63,7 +65,7 @@ export async function addRegistrant({ email, firstName, lastName, company }: Reg
   try {
     const token = await getAccessToken();
     const response = await fetch(
-      `https://api.zoom.us/v2/webinars/${encodeURIComponent(requireEnv("ZOOM_WEBINAR_ID"))}/registrants`,
+      `https://api.zoom.us/v2/webinars/${encodeURIComponent(NEXT_WEBINAR.zoomWebinarId || requireEnv("ZOOM_WEBINAR_ID"))}/registrants`,
       {
         method: "POST",
         headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },

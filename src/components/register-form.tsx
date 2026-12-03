@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 
+import { NEXT_WEBINAR } from "@/data/next-webinar";
+
 const fieldWrap =
   "flex items-center gap-3 border border-hairline rounded-card bg-bg px-3.5";
 const fieldInput =
@@ -115,7 +117,17 @@ export function RegisterForm() {
 
       {error ? (
         <div className="text-[13px] text-brand-orange border-t border-hairline pt-3" role="alert">
-          {error} <button type="submit" className="underline underline-offset-2 cursor-pointer">Retry</button>
+          {error} <button type="submit" className="underline underline-offset-2 cursor-pointer">Retry</button>{" "}
+          or{" "}
+          <a
+            href={NEXT_WEBINAR.registrationUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-2"
+          >
+            register directly on Zoom
+          </a>
+          .
         </div>
       ) : null}
     </form>
