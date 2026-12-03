@@ -8,15 +8,15 @@ const inter = Inter({
   display: "swap",
 });
 
-const title = "PR for Robots | How Publicity Fuels Patient AI Searches for Healthcare";
+const title = "PR for Robots | How to Win the AI Search Game in 2027";
 const description =
-  "If AI can't find, understand or trust your brand, you may be invisible to your next customer. A webinar series from Rose Creative Marketing and Fitch Technologies.";
+  "Live on Zoom, 17 December, 3PM GST: John Rose and Samson Ogbu on what changed in AI search in 2026 and how to get AI to recommend your business in 2027.";
 
 const ogImage = {
-  url: "/images/hero.jpg",
-  width: 1084,
-  height: 992,
-  alt: "A humanoid robot seen from behind, facing a wall of dashboards reporting AI search insights, brand mentions and AI visibility scores",
+  url: "/images/og-dec17.jpg",
+  width: 1200,
+  height: 1500,
+  alt: "PR for Robots: How to Win the AI Search Game in 2027, December 17 at 3PM GST, live on Zoom, with John Rose of Rose Creative Marketing and Samson Ogbu of Fitch Technologies",
 };
 
 export const metadata: Metadata = {
