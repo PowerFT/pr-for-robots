@@ -1,10 +1,11 @@
 import Script from "next/script";
 
 const LINKEDIN_PARTNER_ID = "5653937";
+const LINKEDIN_PARTNER_IDS = [LINKEDIN_PARTNER_ID, "11467729"];
 const SIGNUP_CONVERSION_ID = 33200417;
 
 /**
- * LinkedIn Insight Tag + PR4Robots webinar sign-up conversion (33200417).
+ * LinkedIn Insight Tag (partner IDs 5653937 and 11467729) + PR4Robots webinar sign-up conversion (33200417).
  * Arms on any form submit and fires the conversion on the first successful
  * POST (fetch or XHR) within 15 seconds. Loaded after hydration so it never
  * blocks first paint.
@@ -16,9 +17,11 @@ export function LinkedInInsight() {
         {`
 _linkedin_partner_id = "${LINKEDIN_PARTNER_ID}";
 window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
-if (window._linkedin_data_partner_ids.indexOf(_linkedin_partner_id) === -1) {
-  window._linkedin_data_partner_ids.push(_linkedin_partner_id);
-}
+${JSON.stringify(LINKEDIN_PARTNER_IDS)}.forEach(function (id) {
+  if (window._linkedin_data_partner_ids.indexOf(id) === -1) {
+    window._linkedin_data_partner_ids.push(id);
+  }
+});
 
 (function (l) {
   if (!l) { window.lintrk = function (a, b) { window.lintrk.q.push([a, b]); }; window.lintrk.q = []; }
@@ -65,14 +68,17 @@ if (window._linkedin_data_partner_ids.indexOf(_linkedin_partner_id) === -1) {
         `}
       </Script>
       <noscript>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          height="1"
-          width="1"
-          style={{ display: "none" }}
-          alt=""
-          src={`https://px.ads.linkedin.com/collect/?pid=${LINKEDIN_PARTNER_ID}&fmt=gif`}
-        />
+        {LINKEDIN_PARTNER_IDS.map((pid) => (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            key={pid}
+            height="1"
+            width="1"
+            style={{ display: "none" }}
+            alt=""
+            src={`https://px.ads.linkedin.com/collect/?pid=${pid}&fmt=gif`}
+          />
+        ))}
       </noscript>
     </>
   );
