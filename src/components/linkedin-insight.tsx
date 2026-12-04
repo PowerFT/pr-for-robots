@@ -2,10 +2,13 @@ import Script from "next/script";
 
 const LINKEDIN_PARTNER_ID = "5653937";
 const LINKEDIN_PARTNER_IDS = [LINKEDIN_PARTNER_ID, "11467729"];
-const SIGNUP_CONVERSION_ID = 33200417;
+const SIGNUP_CONVERSION_IDS = [
+  33200417, // existing account
+  33232041, // ROSE - PR4Robots Dec17 Registration
+];
 
 /**
- * LinkedIn Insight Tag (partner IDs 5653937 and 11467729) + PR4Robots webinar sign-up conversion (33200417).
+ * LinkedIn Insight Tag (partner IDs 5653937 and 11467729) + PR4Robots webinar sign-up conversions (33200417, 33232041).
  * Arms on any form submit and fires the conversion on the first successful
  * POST (fetch or XHR) within 15 seconds. Loaded after hydration so it never
  * blocks first paint.
@@ -34,12 +37,12 @@ ${JSON.stringify(LINKEDIN_PARTNER_IDS)}.forEach(function (id) {
 })(window.lintrk);
 
 (function () {
-  var CONVERSION_ID = ${SIGNUP_CONVERSION_ID}, WINDOW_MS = 15000, armedAt = 0, fired = false;
+  var CONVERSION_IDS = ${JSON.stringify(SIGNUP_CONVERSION_IDS)}, WINDOW_MS = 15000, armedAt = 0, fired = false;
 
   function fire() {
     if (fired || !armedAt || Date.now() - armedAt > WINDOW_MS) return;
     fired = true;
-    if (window.lintrk) window.lintrk('track', { conversion_id: CONVERSION_ID });
+    if (window.lintrk) CONVERSION_IDS.forEach(function (id) { window.lintrk('track', { conversion_id: id }); });
   }
 
   // Arm when either sign-up form is submitted
