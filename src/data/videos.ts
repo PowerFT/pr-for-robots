@@ -8,6 +8,27 @@ export type Webinar = {
   url: string;
 };
 
+export type LatestWebinar = {
+  title: string;
+  /** Shown above the title, e.g. the air date. */
+  label: string;
+  description: string;
+  /** YouTube video ID, used for the embedded player. */
+  youtubeId: string;
+  /** Watch URL on YouTube. */
+  url: string;
+};
+
+/** Featured at the top of the webinars section with an embedded player. */
+export const latestVideo: LatestWebinar = {
+  title: "PR for Robots: How to Win the AI Search Game in 2027",
+  label: "Latest webinar · 17 December 2026",
+  description:
+    "AI now hands customers a shortlist of three or four names. John Rose and Samson Ogbu answer the 14 questions marketers asked most about AI search in 2026, from why AI recommends your competitors to AI agents that book and buy, and set out what actually works in 2027.",
+  youtubeId: "gKJXb6wkztI",
+  url: "https://youtu.be/gKJXb6wkztI",
+};
+
 export const videos: Webinar[] = [
   {
     id: "healthcare",
