@@ -5,7 +5,7 @@ import { RegisterForm } from "@/components/register-form";
 import { SiteNav } from "@/components/site-nav";
 import { Wordmark } from "@/components/wordmark";
 import { NEXT_WEBINAR } from "@/data/next-webinar";
-import { videos } from "@/data/videos";
+import { latestVideo, videos } from "@/data/videos";
 
 /* ------------------------------------------------------------------ */
 /* Shared bits                                                         */
@@ -213,7 +213,42 @@ export default function Home() {
 
         {/* ---------------------------------------------- Previous webinars */}
         <section id="webinars" className={`${sectionCard} flex flex-col gap-7`}>
-          <h2 className={sectionHeading}>Watch Our Previous Webinars</h2>
+          <h2 className={sectionHeading}>Watch Our Webinars</h2>
+          {/* Latest webinar: embedded player beside its copy from lg up,
+              stacked below that. youtube-nocookie keeps the embed from
+              setting tracking cookies until the visitor presses play. */}
+          <div className="grid items-center gap-6 border-b border-hairline pb-10 lg:grid-cols-[3fr_2fr] lg:gap-10">
+            <div className="relative aspect-video w-full overflow-hidden rounded-card border border-hairline">
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${latestVideo.youtubeId}?rel=0`}
+                title={latestVideo.title}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+                loading="lazy"
+                className="absolute inset-0 h-full w-full border-0"
+              />
+            </div>
+            <div className="flex flex-col gap-3.5">
+              <span className="font-mono text-xs uppercase tracking-[0.22em] text-brand-orange">
+                {latestVideo.label}
+              </span>
+              <h3 className="m-0 text-[22px] font-bold leading-[1.3] text-white text-pretty md:text-[26px]">
+                {latestVideo.title}
+              </h3>
+              <p className="m-0 text-[15px] leading-[1.7] text-body text-pretty">
+                {latestVideo.description}
+              </p>
+              <a
+                href={latestVideo.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 pt-1 text-[13px] font-semibold uppercase tracking-[0.1em] text-brand-teal hover:text-[#7ceccb]"
+              >
+                Watch on YouTube <span>&#8594;</span>
+              </a>
+            </div>
+          </div>
           {/* Four videos sit in a 2x2 grid from md up, so no card is left alone
               on a row. Dividers are drawn into the 48px gaps rather than as
               borders, so all tracks, thumbnails and title rows stay identical. */}
